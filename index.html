@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151311">
+  <meta name="description" content="چوب‌بُر؛ سامانه خرید و فروش چوب، الوار، گرده‌بینه و ضایعات چوب در سراسر ایران">
+  <title>چوب‌بُر | خرید و فروش چوب در سراسر ایران</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#151311;color:#f5eee4;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+    a{text-decoration:none;color:inherit}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{border-bottom:1px solid #393027;background:#191613}
+    nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font-size:27px;font-weight:bold;color:#d6a45d}
+    .logo span{color:#fff}
+    .links{display:flex;gap:24px;color:#c8b9a7;font-size:14px}
+    .links a:hover{color:#d6a45d}
+    .btn{display:inline-block;background:#d6a45d;color:#17120c;padding:11px 20px;border-radius:10px;font-weight:bold;border:0;cursor:pointer}
+    .hero{padding:75px 0 65px;background:radial-gradient(ellipse at 80% 10%,#46321e 0%,#211a14 35%,#151311 75%)}
+    .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.6;margin:0 0 12px}
+    .hero h1 span{color:#d6a45d}
+    .hero p{color:#c8b9a7;font-size:17px;max-width:650px}
+    .search{margin-top:30px;display:flex;gap:10px;max-width:650px}
+    .search input{flex:1;min-width:0;background:#28221c;border:1px solid #594630;border-radius:10px;padding:15px;color:white;font:inherit;outline:none}
+    section{padding:48px 0}
+    .section-title{font-size:25px;margin:0 0 24px}
+    .section-title span{color:#d6a45d}
+    .categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}
+    .cat{background:#211d19;border:1px solid #393027;border-radius:13px;padding:19px;text-align:center;color:#eee1d0}
+    .cat b{display:block;color:#d6a45d;font-size:25px;margin-bottom:5px}
+    .cat:hover{border-color:#d6a45d}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:17px}
+    .card{background:#211d19;border:1px solid #393027;border-radius:15px;overflow:hidden}
+    .wood{height:135px;background:linear-gradient(135deg,#51351e,#24180f 55%,#79512d);display:grid;place-items:center;font-size:48px}
+    .info{padding:17px}
+    .info h3{margin:0 0 8px;font-size:17px}
+    .muted{color:#bdb4a9;font-size:13px}
+    .price{color:#d6a45d;font-size:18px;font-weight:bold;margin:12px 0}
+    .tag{display:inline-block;border:1px solid #695033;color:#d6a45d;padding:2px 9px;border-radius:20px;font-size:12px}
+    .about{background:#211d19;border:1px solid #393027;border-radius:16px;padding:28px}
+    .about p{color:#c8b9a7}
+    footer{border-top:1px solid #393027;padding:25px 0;color:#bdb4a9;text-align:center;font-size:13px}
+    .empty{display:none;color:#c8b9a7;padding:20px}
+    @media(max-width:650px){
+      .links{display:none}
+      nav{height:68px}
+      .hero{padding:48px 0}
+      .search{flex-direction:column}
+      .search .btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">چوب<span>‌بُر</span></a>
+      <div class="links">
+        <a href="#home">خانه</a>
+        <a href="#categories">دسته‌بندی‌ها</a>
+        <a href="#ads">آگهی‌ها</a>
+        <a href="#about">درباره ما</a>
+      </div>
+      <a class="btn" href="#ads">مشاهده آگهی‌ها</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <div class="wrap">
+      <h1>بازار تخصصی <span>چوب ایران</span></h1>
+      <p>خرید و فروش چوب، الوار، گرده‌بینه، ضایعات چوب و خدمات مرتبط؛ همه در یک جا.</p>
+      <div class="search">
+        <input id="search" type="search" placeholder="مثلاً تخته روسی، گردو، خاک اره...">
+        <button class="btn" onclick="filterAds()">جست‌وجو</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="categories">
+    <div class="wrap">
+      <h2 class="section-title">دسته‌بندی <span>آگهی‌ها</span></h2>
+      <div class="categories">
+        <a class="cat" href="#ads" onclick="choose('تخته چوب')"><b>🪵</b>تخته چوب</a>
+        <a class="cat" href="#ads" onclick="choose('گرده چوب')"><b>🌳</b>گرده چوب</a>
+        <a class="cat" href="#ads" onclick="choose('چوب ذغالی')"><b>🔥</b>چوب ذغالی</a>
+        <a class="cat" href="#ads" onclick="choose('ضایعات چوب')"><b>♻️</b>ضایعات چوب</a>
+        <a class="cat" href="#ads" onclick="choose('خدمات برش')"><b>🪚</b>خدمات برش</a>
+        <a class="cat" href="#ads" onclick="choose('دستگاه و تجهیزات')"><b>⚙️</b>دستگاه و تجهیزات</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ads">
+    <div class="wrap">
+      <h2 class="section-title">آگهی‌های <span>نمونه</span></h2>
+      <div class="cards" id="cards">
+        <article class="card" data-category="تخته چوب">
+          <div class="wood">🪵</div>
+          <div class="info">
+            <span class="tag">تخته چوب</span>
+            <h3>تخته روسی خشک و سالم</h3>
+            <div class="muted">📍 شمال کشور</div>
+            <div class="price">توافقی</div>
+            <div class="muted">آگهی نمایشی</div>
+          </div>
+        </article>
+        <article class="card" data-category="گرده چوب">
+          <div class="wood">🌳</div>
+          <div class="info">
+            <span class="tag">گرده چوب</span>
+            <h3>گرده صنوبر آماده برش</h3>
+            <div class="muted">📍 مازندران</div>
+            <div class="price">توافقی</div>
+            <div class="muted">آگهی نمایشی</div>
+          </div>
+        </article>
+        <article class="card" data-category="چوب ذغالی">
+          <div class="wood">🪵</div>
+          <div class="info">
+            <span class="tag">چوب ذغالی</span>
+            <h3>چوب گردو</h3>
+            <div class="muted">📍 ایران</div>
+            <div class="price">توافقی</div>
+            <div class="muted">آگهی نمایشی</div>
+          </div>
+        </article>
+        <article class="card" data-category="ضایعات چوب">
+          <div class="wood">♻️</div>
+          <div class="info">
+            <span class="tag">ضایعات چوب</span>
+            <h3>خاک اره و ضایعات چوب</h3>
+            <div class="muted">📍 ایران</div>
+            <div class="price">توافقی</div>
+            <div class="muted">آگهی نمایشی</div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="empty">آگهی‌ای با این عبارت پیدا نشد.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about">
+        <h2 class="section-title">درباره <span>چوب‌بُر</span></h2>
+        <p>چوب‌بُر، سامانه خرید و فروش انواع چوب، الوار، گرده‌بینه و ضایعات چوب در سراسر ایران است. هدف ما ایجاد بستری ساده برای ارتباط خریداران و فروشندگان و فعالان صنعت چوب است.</p>
+        <p>شعار ما: خرید و فروش چوب در سراسر ایران</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">چوب‌بُر © تمامی حقوق محفوظ است.</div>
+</footer>
+
+<script>
+  function filterAds(){
+    const q=document.getElementById('search').value.trim().toLowerCase();
+    let count=0;
+    document.querySelectorAll('.card').forEach(card=>{
+      const show=card.innerText.toLowerCase().includes(q);
+      card.style.display=show?'block':'none';
+      if(show) count++;
+    });
+    document.getElementById('empty').style.display=count?'none':'block';
+  }
+  function choose(category){
+    document.getElementById('search').value=category;
+    filterAds();
+  }
+  document.getElementById('search').addEventListener('keydown',e=>{
+    if(e.key==='Enter') filterAds();
+  });
+</script>
+</body>
+</html>
